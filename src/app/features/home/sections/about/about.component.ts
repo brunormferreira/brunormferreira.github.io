@@ -37,34 +37,33 @@ import { ABOUT_HIGHLIGHTS } from '../../../../content/portfolio-content';
             <p class="about-text">
               <span class="line-num">3</span>
               <span class="highlight-angular">Angular</span> and
-              <span class="highlight-react">React</span>.
+              <span class="highlight-react">React</span> in financial
             </p>
             <p class="about-text">
               <span class="line-num">4</span>
+              services and enterprise teams.
             </p>
             <p class="about-text">
               <span class="line-num">5</span>
-              Early adopter of
-              <span class="highlight-ai">AI-assisted development</span> —
             </p>
             <p class="about-text">
               <span class="line-num">6</span>
-              leveraging GitHub Copilot, Claude Code, Figma MCP Agent,
+              Strongest at legacy modernization, architecture,
             </p>
             <p class="about-text">
               <span class="line-num">7</span>
-              and AI Pair-Programming to multiply productivity.
+              and design systems — from scratch or legacy rescue.
             </p>
             <p class="about-text">
               <span class="line-num">8</span>
             </p>
             <p class="about-text">
               <span class="line-num">9</span>
-              Bilingual (PT/EN) with daily experience in
+              Quality-first (tests, WCAG, CI/CD). Bilingual PT/EN,
             </p>
             <p class="about-text">
               <span class="line-num">10</span>
-              international distributed teams.
+              daily in international English-speaking teams.
             </p>
           </div>
         </div>

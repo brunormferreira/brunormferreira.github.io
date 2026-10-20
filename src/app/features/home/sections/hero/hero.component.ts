@@ -56,8 +56,8 @@ import {
             <span class="stat-label">curiosity</span>
           </div>
           <div class="stat">
-            <span class="stat-value">AI</span>
-            <span class="stat-label">first</span>
+            <span class="stat-value">100%</span>
+            <span class="stat-label">coverage</span>
           </div>
         </div>
 

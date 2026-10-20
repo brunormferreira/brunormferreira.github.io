@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ScrollRevealDirective } from '../../../../shared/directives/scroll-reveal.directive';
 import {
+  DIFFERENTIATORS,
   EXPERIENCES,
-  SELECTED_CONTRIBUTIONS,
 } from '../../../../content/portfolio-content';
 
 @Component({
@@ -61,13 +61,11 @@ import {
 
       <div class="contrib-block" appScrollReveal>
         <div class="sub-cmd">
-          <span class="command"
-            >// Selected contributions (point engagements)</span
-          >
+          <span class="command">// Differentiators</span>
         </div>
 
         <div class="contrib-grid">
-          @for (item of selectedContributions; track item.context) {
+          @for (item of differentiators; track item.context) {
             <article class="contrib-card">
               <p class="contrib-context">{{ item.context }}</p>
               <p class="contrib-text">{{ item.contribution }}</p>
@@ -84,5 +82,5 @@ import {
 })
 export class ExperienceComponent {
   readonly experiences = EXPERIENCES;
-  readonly selectedContributions = SELECTED_CONTRIBUTIONS;
+  readonly differentiators = DIFFERENTIATORS;
 }

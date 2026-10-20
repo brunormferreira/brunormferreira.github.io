@@ -11,7 +11,7 @@ interface PageMeta {
 
 const DEFAULT_TITLE = 'Bruno Ramires — Senior Frontend Engineer';
 const DEFAULT_DESCRIPTION =
-  'Senior Frontend Engineer | 7+ years | Angular & React | AI-first workflow | Open to Remote';
+  'Senior Frontend Engineer | 7+ years | Angular & React | Design Systems | Open to Remote';
 const SITE_URL = 'https://brunormferreira.github.io';
 
 @Injectable({ providedIn: 'root' })

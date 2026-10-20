@@ -28,7 +28,7 @@ import { CONTACT_LINKS } from '../../../../content/portfolio-content';
             </p>
             <p class="output-line">
               <span class="info">[INFO]</span> Preferred stack: Angular, React,
-              AI-first workflow.
+              design systems.
             </p>
             <p class="output-line">
               <span class="info">[INFO]</span> Available channels:

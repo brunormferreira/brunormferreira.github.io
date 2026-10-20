@@ -18,7 +18,7 @@ export interface Experience {
   highlights: ReadonlyArray<string>;
 }
 
-export interface SelectedContribution {
+export interface Differentiator {
   context: string;
   contribution: string;
   impact: string;
@@ -64,7 +64,7 @@ export const NAV_SECTIONS: ReadonlyArray<NavSection> = [
 export const HERO_ROLES: ReadonlyArray<string> = [
   'Senior Frontend Engineer',
   'Angular & React Specialist',
-  'AI-First Developer',
+  'Legacy Modernization',
   'Design System Architect',
   'Open to Remote',
 ];
@@ -81,11 +81,25 @@ export const HERO_ASCII_NAME = `
 export const ABOUT_HIGHLIGHTS: ReadonlyArray<AboutHighlight> = [
   { icon: '⚡', value: '7+', label: 'Years' },
   { icon: '🏢', value: '15+', label: 'Clients Served' },
-  { icon: '🤖', value: 'AI', label: 'First' },
+  { icon: '🎓', value: '2', label: 'Degrees' },
   { icon: '🌍', value: 'EN/PT', label: 'Bilingual' },
 ];
 
 export const EXPERIENCES: ReadonlyArray<Experience> = [
+  {
+    period: 'Jul 2026 – Present',
+    role: 'Software Developer',
+    company: 'ilegra',
+    type: 'Remote',
+    project:
+      'Fundacred — Credit portal for students, guarantors, and financial responsibles',
+    highlights: [
+      'Delivered <strong>6+ modal components</strong> in React with backend integration, async state, and error handling',
+      'Standardized the monorepo with ESLint/Prettier running across all workspace packages via a single command',
+      'Added unit tests for core flows, reaching <strong>92% coverage</strong> on tested modules',
+      'Modernized the legacy codebase and fixed shared-component bugs to prevent regressions',
+    ],
+  },
   {
     period: 'Jan 2026 – Jul 2026',
     role: 'Software Developer',
@@ -95,8 +109,8 @@ export const EXPERIENCES: ReadonlyArray<Experience> = [
     highlights: [
       'Defined frontend architecture from scratch (<strong>Angular 19</strong>, standalone, PWA, Clean Architecture + DDD/CQRS)',
       'Built token-based design system with light/dark/high-contrast theming',
-      'Integrated <strong>Figma MCP Agent</strong> and configured <strong>GitHub Copilot ecosystem</strong> (custom instructions, agents, skill files)',
-      'Applied <strong>AI Pair-Programming</strong> for rapid prototyping with Copilot Chat + Claude Code',
+      'Set up design-to-code and AI-assisted workflows: Figma MCP Agent, GitHub Copilot, Claude Code',
+      'English-speaking international team',
     ],
   },
   {
@@ -150,58 +164,40 @@ export const EXPERIENCES: ReadonlyArray<Experience> = [
   },
 ];
 
-export const SELECTED_CONTRIBUTIONS: ReadonlyArray<SelectedContribution> = [
+export const DIFFERENTIATORS: ReadonlyArray<Differentiator> = [
   {
-    context: 'Banking portal modules',
+    context: 'Architecture ownership',
     contribution:
-      'Implemented targeted React fixes in critical business flows and edge-case validations.',
-    impact: 'Stabilized releases in high-traffic user journeys.',
+      'Built production frontends from scratch — Angular 19, standalone, PWA, Clean Architecture + DDD/CQRS — and architected another project from zero on a design system.',
+    impact: 'Greenfield delivery with structure that scales.',
   },
   {
-    context: 'Legacy Angular migration tracks',
+    context: 'Legacy modernization',
     contribution:
-      'Patched compatibility gaps while modern components replaced legacy screens incrementally.',
-    impact: 'Reduced migration risk and avoided delivery freezes.',
+      '3.5 years migrating legacy systems to a modern Angular architecture, including code generators that bridge legacy and modern code.',
+    impact: 'Modernization without delivery freezes.',
   },
   {
-    context: 'Design system adoption support',
+    context: 'Quality standards',
     contribution:
-      'Refined component APIs and token usage across consuming teams during rollout.',
-    impact: 'Improved consistency and lowered integration friction.',
+      '100% unit-test coverage, WCAG accessibility compliance, CI/CD and SonarQube enforced as practice.',
+    impact: 'Predictable, production-ready releases.',
   },
   {
-    context: 'Accessibility hardening',
+    context: 'Technical leadership',
     contribution:
-      'Delivered focused WCAG fixes in forms, focus states, and keyboard interactions.',
-    impact: 'Raised baseline accessibility for production flows.',
+      'Acted as tech lead through code reviews and best practices; created AI-usage guidelines adopted across the team.',
+    impact: 'Consistent quality and practices across the team.',
   },
   {
-    context: 'Performance hot paths',
+    context: 'Bilingual collaboration',
     contribution:
-      'Optimized rendering bottlenecks in specific modules and expensive screens.',
-    impact: 'Improved perceived responsiveness for end users.',
-  },
-  {
-    context: 'CI and quality guardrails',
-    contribution:
-      'Adjusted lint/test pipelines and quality checks in repositories with unstable CI.',
-    impact: 'Increased confidence in merges and deploy readiness.',
+      'Effective in English and Portuguese, used daily with international clients and distributed teams.',
+    impact: 'Fluent communication in remote settings.',
   },
 ];
 
 export const SKILL_CATEGORIES: ReadonlyArray<SkillCategory> = [
-  {
-    name: 'AI & Tooling',
-    command: '6 items',
-    skills: [
-      { name: 'GitHub Copilot', level: 95, bar: '██████████' },
-      { name: 'Claude Code', level: 90, bar: '█████████░' },
-      { name: 'Cursor', level: 85, bar: '█████████░' },
-      { name: 'Figma MCP Agent', level: 90, bar: '█████████░' },
-      { name: 'AI Pair-Programming', level: 92, bar: '█████████░' },
-      { name: 'Prompt Engineering', level: 88, bar: '█████████░' },
-    ],
-  },
   {
     name: 'Angular',
     command: '7 items',
@@ -265,6 +261,17 @@ export const SKILL_CATEGORIES: ReadonlyArray<SkillCategory> = [
       { name: 'ESLint', level: 93, bar: '█████████░' },
       { name: 'SonarQube', level: 85, bar: '█████████░' },
       { name: 'Husky + Commitlint', level: 90, bar: '█████████░' },
+    ],
+  },
+  {
+    name: 'AI Tooling',
+    command: '5 items',
+    skills: [
+      { name: 'GitHub Copilot', level: 95, bar: '██████████' },
+      { name: 'Claude Code', level: 90, bar: '█████████░' },
+      { name: 'Cursor', level: 85, bar: '█████████░' },
+      { name: 'Prompt Engineering', level: 88, bar: '█████████░' },
+      { name: 'AI Pair-Programming', level: 92, bar: '█████████░' },
     ],
   },
 ];
