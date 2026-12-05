@@ -1,14 +1,13 @@
 import {
+  AfterViewInit,
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
   ElementRef,
-  OnDestroy,
-  ViewChild,
-  AfterViewInit,
-  inject,
-  PLATFORM_ID,
   NgZone,
+  PLATFORM_ID,
+  ViewChild,
+  inject,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 
@@ -19,7 +18,7 @@ import { isPlatformBrowser } from '@angular/common';
   template: `<canvas #canvas class="matrix-canvas"></canvas>`,
   styleUrl: './matrix-rain.component.scss',
 })
-export class MatrixRainComponent implements AfterViewInit, OnDestroy {
+export class MatrixRainComponent implements AfterViewInit {
   @ViewChild('canvas') canvasRef!: ElementRef<HTMLCanvasElement>;
 
   private readonly platformId = inject(PLATFORM_ID);
@@ -32,8 +31,6 @@ export class MatrixRainComponent implements AfterViewInit, OnDestroy {
   private readonly chars =
     'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789ABCDEF';
 
-  private readonly resizeListener = () => this.resize();
-
   ngAfterViewInit(): void {
     if (!isPlatformBrowser(this.platformId)) return;
 
@@ -42,25 +39,18 @@ export class MatrixRainComponent implements AfterViewInit, OnDestroy {
     ).matches;
     if (prefersReducedMotion) return;
 
-    const canvas = this.canvasRef.nativeElement;
-    this.ctx = canvas.getContext('2d')!;
+    this.ctx = this.canvasRef.nativeElement.getContext('2d')!;
 
     this.zone.runOutsideAngular(() => {
       this.resize();
-      window.addEventListener('resize', this.resizeListener, { passive: true });
+      window.addEventListener('resize', this.resize, { passive: true });
       this.animate();
     });
 
     this.destroyRef.onDestroy(() => {
-      window.removeEventListener('resize', this.resizeListener);
+      window.removeEventListener('resize', this.resize);
+      if (this.animationId !== null) cancelAnimationFrame(this.animationId);
     });
-  }
-
-  ngOnDestroy(): void {
-    if (this.animationId !== null) {
-      cancelAnimationFrame(this.animationId);
-    }
-    window.removeEventListener('resize', this.resizeListener);
   }
 
   private resize = (): void => {
