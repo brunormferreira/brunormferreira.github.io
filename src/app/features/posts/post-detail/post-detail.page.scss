@@ -12,9 +12,30 @@
   @include terminal-section-command($spacing-lg);
 }
 
+.reading-progress {
+  position: fixed;
+  top: var(--nav-height, 56px);
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: $z-nav;
+  background: $text-primary;
+  box-shadow: $glow-green;
+  transform-origin: left;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+.post-detail .post-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-md;
+  margin-bottom: $spacing-lg;
+}
+
 .post-detail .back-link {
   display: inline-flex;
-  margin-bottom: $spacing-lg;
   color: $text-secondary;
   font-size: $font-size-xs;
   transition: all $transition-fast;
@@ -83,12 +104,38 @@
 }
 
 .post-detail .post-content pre {
+  position: relative;
   overflow-x: auto;
   padding: $spacing-md;
   border: 1px solid $border-color;
   background: $bg-secondary;
   border-radius: 4px;
   margin-bottom: $spacing-lg;
+
+  &:hover .copy-btn,
+  .copy-btn:focus-visible {
+    opacity: 1;
+  }
+}
+
+.post-detail .copy-btn {
+  position: absolute;
+  top: $spacing-xs;
+  right: $spacing-xs;
+  font-family: $font-mono;
+  font-size: $font-size-xs;
+  color: $text-primary;
+  background: $bg-card;
+  border: 1px solid $border-color;
+  border-radius: 2px;
+  padding: 2px $spacing-sm;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity $transition-fast;
+
+  @media (hover: none) {
+    opacity: 1;
+  }
 }
 
 .post-detail .post-content pre code {
@@ -116,4 +163,41 @@
   border: 1px dashed $border-color;
   padding: $spacing-lg;
   color: $text-muted;
+}
+
+.post-detail .post-pager {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: $spacing-md;
+  margin-top: $spacing-xl;
+}
+
+.post-detail .pager-link {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  padding: $spacing-md;
+  border: 1px solid $border-color;
+  border-radius: 4px;
+  transition: border-color $transition-fast;
+
+  &:hover {
+    border-color: $text-primary;
+    text-shadow: none;
+  }
+
+  &--next {
+    text-align: right;
+    grid-column: -2;
+  }
+}
+
+.post-detail .pager-label {
+  color: $text-muted;
+  font-size: $font-size-xs;
+}
+
+.post-detail .pager-title {
+  color: $text-white;
+  font-size: $font-size-sm;
 }

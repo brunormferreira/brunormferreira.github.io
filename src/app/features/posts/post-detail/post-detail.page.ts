@@ -1,36 +1,57 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  DestroyRef,
+  ElementRef,
+  HostListener,
+  Injector,
   ViewEncapsulation,
+  afterNextRender,
+  computed,
   effect,
   inject,
+  input,
+  signal,
+  viewChild,
 } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
 import { marked } from 'marked';
 import { POSTS } from '../../../content/generated/posts.generated';
-import { Post } from '../../../content/posts.models';
+import { LocaleToggleComponent } from '../../../shared/components/locale-toggle/locale-toggle.component';
 import { LocaleService } from '../../../shared/services/locale.service';
 import { MetaService } from '../../../shared/services/meta.service';
+
+const COPY_FEEDBACK_MS = 1500;
 
 @Component({
   selector: 'app-post-detail-page',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  imports: [RouterLink],
+  imports: [RouterLink, LocaleToggleComponent],
   template: `
+    <div
+      class="reading-progress"
+      role="progressbar"
+      aria-label="Reading progress"
+      [attr.aria-valuenow]="progressPercent()"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      [style.transform]="'scaleX(' + progress() + ')'"
+    ></div>
+
     <section class="post-detail">
       <div class="section-cmd">
         <span class="prompt">bruno&#64;dev</span><span class="colon">:</span
         ><span class="path">~/posts</span><span class="dollar">$</span>
-        <span class="command"> cat {{ activeSlug || 'post.md' }}</span>
+        <span class="command"> cat {{ slug() || 'post.md' }}</span>
       </div>
 
-      <a routerLink="/posts" class="back-link">← back to posts</a>
+      <div class="post-toolbar">
+        <a routerLink="/posts" class="back-link">{{ t().backToPosts }}</a>
+        <app-locale-toggle />
+      </div>
 
-      @if (post) {
+      @if (post(); as post) {
         <article class="post-shell">
           <header class="post-meta">
             <h1 class="post-title">{{ post.title }}</h1>
@@ -43,15 +64,37 @@ import { MetaService } from '../../../shared/services/meta.service';
               <span class="meta-divider">•</span>
               <span>{{ post.category }}</span>
               <span class="meta-divider">•</span>
-              <span>{{ post.readTime }}</span>
+              <span>{{ post.readTimeMinutes }} {{ t().minRead }}</span>
             </div>
           </header>
 
-          <div class="post-content" [innerHTML]="markdownHtml"></div>
+          <div
+            #content
+            class="post-content"
+            [innerHTML]="html()"
+            (click)="onContentClick($event)"
+          ></div>
         </article>
+
+        @if (adjacent().previous || adjacent().next) {
+          <nav class="post-pager" aria-label="Post navigation">
+            @if (adjacent().previous; as prev) {
+              <a class="pager-link" [routerLink]="['/posts', prev.slug]">
+                <span class="pager-label">{{ t().previous }}</span>
+                <span class="pager-title">{{ prev.title }}</span>
+              </a>
+            }
+            @if (adjacent().next; as next) {
+              <a class="pager-link pager-link--next" [routerLink]="['/posts', next.slug]">
+                <span class="pager-label">{{ t().next }}</span>
+                <span class="pager-title">{{ next.title }}</span>
+              </a>
+            }
+          </nav>
+        }
       } @else {
         <div class="not-found">
-          Post not found for slug: <strong>{{ activeSlug }}</strong>
+          {{ t().notFound }} <strong>{{ slug() }}</strong>
         </div>
       }
     </section>
@@ -59,65 +102,112 @@ import { MetaService } from '../../../shared/services/meta.service';
   styleUrl: './post-detail.page.scss',
 })
 export class PostDetailPageComponent {
-  private readonly route = inject(ActivatedRoute);
-  private readonly destroyRef = inject(DestroyRef);
   private readonly localeService = inject(LocaleService);
   private readonly metaService = inject(MetaService);
+  private readonly injector = inject(Injector);
+  private readonly contentRef = viewChild<ElementRef<HTMLElement>>('content');
 
-  readonly posts = POSTS;
+  /** Bound from the `:slug` route param via withComponentInputBinding. */
+  readonly slug = input('');
 
-  post: Post | null = null;
-  markdownHtml = '';
-  activeSlug = '';
+  readonly t = this.localeService.t;
+  readonly progress = signal(0);
+  readonly progressPercent = computed(() => Math.round(this.progress() * 100));
+
+  private readonly localePosts = computed(() =>
+    POSTS.filter((p) => p.locale === this.localeService.locale()),
+  );
+
+  // Prefer the active locale; fall back to any translation that exists.
+  readonly post = computed(
+    () =>
+      this.localePosts().find((p) => p.slug === this.slug()) ??
+      POSTS.find((p) => p.slug === this.slug()) ??
+      null,
+  );
+
+  readonly html = computed(() => {
+    const post = this.post();
+    return post ? (marked.parse(post.content, { async: false }) as string) : '';
+  });
+
+  // Posts are sorted newest-first, so "previous" is the older neighbour.
+  readonly adjacent = computed(() => {
+    const posts = this.localePosts();
+    const index = posts.findIndex((p) => p.slug === this.slug());
+    if (index === -1) return { previous: null, next: null };
+    return {
+      previous: posts[index + 1] ?? null,
+      next: posts[index - 1] ?? null,
+    };
+  });
 
   constructor() {
-    this.route.paramMap
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe((params) => {
-        this.activeSlug = params.get('slug') ?? '';
-        this.resolvePost(this.activeSlug);
+    effect(() => {
+      const post = this.post();
+      if (!post) {
+        this.metaService.resetToDefaults();
+        return;
+      }
+      this.metaService.updateMeta({
+        title: post.title,
+        description: post.description,
+        url: `/posts/${post.slug}`,
+        type: 'article',
       });
+    });
 
     effect(() => {
-      this.localeService.locale(); // track locale changes
-      this.resolvePost(this.activeSlug);
+      this.html();
+      afterNextRender(
+        () => {
+          this.addCopyButtons();
+          this.onScroll();
+        },
+        { injector: this.injector },
+      );
     });
   }
 
-  formatDate(dateIso: string): string {
-    const parsed = new Date(dateIso);
-    return new Intl.DateTimeFormat('pt-BR', {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric',
-    }).format(parsed);
+  @HostListener('window:scroll')
+  @HostListener('window:resize')
+  onScroll(): void {
+    const scrollable =
+      document.documentElement.scrollHeight - window.innerHeight;
+    this.progress.set(
+      scrollable > 0 ? Math.min(1, window.scrollY / scrollable) : 0,
+    );
   }
 
-  private resolvePost(slug: string): void {
-    const locale = this.localeService.locale();
-    // Prefer current locale; fallback to any locale if translation doesn't exist yet
-    const nextPost =
-      this.posts.find((p) => p.slug === slug && p.locale === locale) ??
-      this.posts.find((p) => p.slug === slug) ??
-      null;
+  formatDate(isoDate: string): string {
+    return this.localeService.formatDate(isoDate);
+  }
 
-    this.post = nextPost;
+  onContentClick(event: MouseEvent): void {
+    const button = (event.target as HTMLElement).closest<HTMLButtonElement>(
+      '.copy-btn',
+    );
+    const code = button?.parentElement?.querySelector('code');
+    if (!button || !code) return;
 
-    if (!nextPost) {
-      this.markdownHtml = '';
-      this.metaService.resetToDefaults();
-      return;
+    navigator.clipboard.writeText(code.textContent ?? '').then(() => {
+      button.textContent = this.t().copied;
+      setTimeout(() => (button.textContent = this.t().copy), COPY_FEEDBACK_MS);
+    });
+  }
+
+  // innerHTML sanitization strips <button>, so copy buttons are added post-render.
+  private addCopyButtons(): void {
+    const container = this.contentRef()?.nativeElement;
+    if (!container) return;
+
+    for (const pre of Array.from(container.querySelectorAll('pre'))) {
+      if (pre.querySelector('.copy-btn')) continue;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'copy-btn';
+      button.textContent = this.t().copy;
+      pre.prepend(button);
     }
-
-    // Update meta tags for SEO
-    this.metaService.updateMeta({
-      title: nextPost.title,
-      description: nextPost.description,
-      url: `/posts/${nextPost.slug}`,
-      type: 'article',
-    });
-
-    const rendered = marked.parse(nextPost.content, { async: false });
-    this.markdownHtml = typeof rendered === 'string' ? rendered : '';
   }
 }
