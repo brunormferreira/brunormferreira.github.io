@@ -2,9 +2,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { SITE_URL, readRawPosts, sortByDateDesc } from './lib/posts.mjs';
 
-const SITE_TITLE = 'Bruno Ramires — Senior Frontend Engineer';
+const SITE_TITLE = 'Bruno Ramires — Frontend Engineer';
 const SITE_DESCRIPTION =
-  'Senior Frontend Engineer portfolio with 7+ years experience. Angular & React specialist with AI-first workflow.';
+  'Frontend Engineer portfolio with 7+ years experience. Angular, React and design systems with AI-assisted delivery.';
 const RSS_LOCALE = 'en-us';
 const RSS_MAX_ITEMS = 20;
 

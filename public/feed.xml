@@ -1,18 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Bruno Ramires — Senior Frontend Engineer</title>
+    <title>Bruno Ramires — Frontend Engineer</title>
     <link>https://brunormferreira.github.io</link>
-    <description>Senior Frontend Engineer portfolio with 7+ years experience. Angular &amp; React specialist with AI-first workflow.</description>
+    <description>Frontend Engineer portfolio with 7+ years experience. Angular, React and design systems with AI-assisted delivery.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 24 Jul 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 12:00:00 GMT</lastBuildDate>
     <atom:link href="https://brunormferreira.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>Posts Feature in the Portfolio</title>
+      <title>Deploying Angular to GitHub Pages: A Practical Guide</title>
+      <link>https://brunormferreira.github.io/posts/2026-12-05-github-pages-angular-deploy</link>
+      <guid isPermaLink="true">https://brunormferreira.github.io/posts/2026-12-05-github-pages-angular-deploy</guid>
+      <pubDate>Sat, 05 Dec 2026 12:00:00 GMT</pubDate>
+      <description>From base href to SPA fallback and GitHub Actions: a step-by-step guide to publishing an Angular app on GitHub Pages.</description>
+      <category>DevOps</category>
+    </item>
+    <item>
+      <title>How I Built the Posts Feature in This Portfolio</title>
       <link>https://brunormferreira.github.io/posts/2026-07-24-feature-posts</link>
       <guid isPermaLink="true">https://brunormferreira.github.io/posts/2026-07-24-feature-posts</guid>
       <pubDate>Fri, 24 Jul 2026 12:00:00 GMT</pubDate>
-      <description>Building a dedicated posts area with Angular 19, category/tag filtering, and a Markdown-first workflow.</description>
+      <description>Markdown at build time, a typed index, and URL-driven filters: behind a static Angular blog with no CMS.</description>
       <category>Angular</category>
     </item>
     <item>
@@ -20,7 +28,7 @@
       <link>https://brunormferreira.github.io/posts/2026-07-23-react-architecture-playbook</link>
       <guid isPermaLink="true">https://brunormferreira.github.io/posts/2026-07-23-react-architecture-playbook</guid>
       <pubDate>Thu, 23 Jul 2026 12:00:00 GMT</pubDate>
-      <description>Organization principles for React in projects with multiple squads and a continuous roadmap.</description>
+      <description>Domain boundaries, predictable state, and an explicit data layer: a practical guide to scaling React across multiple squads.</description>
       <category>React</category>
     </item>
   </channel>
