@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { POSTS_DIR, SUPPORTED_LOCALES } from './lib/posts.mjs';
 
-const SUPPORTED_LOCALES = ['pt-br', 'en-us'];
 const DEFAULT_LOCALE = 'pt-br';
 
 const args = process.argv.slice(2);
@@ -44,7 +44,7 @@ if (!slug) {
 
 const today = new Date().toISOString().slice(0, 10);
 const fileName = `${today}-${slug}.md`;
-const filePath = path.join(process.cwd(), 'public', 'posts', locale, fileName);
+const filePath = path.join(POSTS_DIR, locale, fileName);
 
 if (fs.existsSync(filePath)) {
   console.error(`Post already exists: ${fileName}`);

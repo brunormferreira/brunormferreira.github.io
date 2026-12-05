@@ -10,6 +10,6 @@ export interface Post {
   category: string;
   tags: ReadonlyArray<string>;
   content: string;
-  readTime: string;
+  readTimeMinutes: number;
   locale: Locale;
 }
