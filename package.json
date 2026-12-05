@@ -1,7 +1,7 @@
 {
   "name": "cv",
   "version": "1.0.0",
-  "description": "Bruno Ramires — Senior Frontend Engineer Portfolio",
+  "description": "Bruno Ramires - Frontend Engineer Portfolio",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",

@@ -9,6 +9,12 @@ export interface AboutHighlight {
   label: string;
 }
 
+export interface Education {
+  course: string;
+  school: string;
+  period: string;
+}
+
 export interface Experience {
   period: string;
   role: string;
@@ -50,7 +56,7 @@ export interface ContactLink {
   url: string;
 }
 
-export const CV_FILE_NAME = 'bruno-ramires-CV.pdf';
+export const CV_FILE_NAME = 'Bruno_Ramires_Frontend_Engineer.pdf';
 export const CV_DOWNLOAD_URL = `uploads/${CV_FILE_NAME}`;
 export const NAV_SECTIONS: ReadonlyArray<NavSection> = [
   { id: 'about', cmd: './about' },
@@ -61,10 +67,10 @@ export const NAV_SECTIONS: ReadonlyArray<NavSection> = [
 ];
 
 export const HERO_ROLES: ReadonlyArray<string> = [
-  'Senior Frontend Engineer',
-  'Angular & React Specialist',
+  'Frontend Engineer',
+  'Angular, React & Design Systems',
   'Legacy Modernization',
-  'Design System Architect',
+  'AI-Assisted Delivery',
   'Open to Remote',
 ];
 
@@ -79,86 +85,101 @@ export const HERO_ASCII_NAME = `
 
 export const ABOUT_HIGHLIGHTS: ReadonlyArray<AboutHighlight> = [
   { icon: '⚡', value: '7+', label: 'Years' },
-  { icon: '🏢', value: '15+', label: 'Clients Served' },
+  { icon: '🏢', value: '6+', label: 'Clients Served' },
   { icon: '🎓', value: '2', label: 'Degrees' },
   { icon: '🌍', value: 'EN/PT', label: 'Bilingual' },
+];
+
+export const EDUCATION: ReadonlyArray<Education> = [
+  {
+    course: 'Systems Analysis and Development',
+    school: 'Anhanguera Educacional',
+    period: '2017 – 2020',
+  },
+  {
+    course: 'Technical Degree in Business Administration',
+    school: 'QI Faculdade e Escola Técnica',
+    period: '2015 – 2017',
+  },
 ];
 
 export const EXPERIENCES: ReadonlyArray<Experience> = [
   {
     period: 'Jul 2026 – Present',
-    role: 'Software Developer',
+    role: 'Frontend Software Engineer',
     company: 'ilegra',
     type: 'Remote',
-    project:
-      'Fundacred — Credit portal for students, guarantors, and financial responsibles',
+    project: 'Fundacred — Student Credit & Financial Portal',
     highlights: [
-      'Delivered <strong>6+ modal components</strong> in React with backend integration, async state, and error handling',
-      'Standardized the monorepo with ESLint/Prettier running across all workspace packages via a single command',
-      'Added unit tests for core flows, reaching <strong>92% coverage</strong> on tested modules',
-      'Modernized the legacy codebase and fixed shared-component bugs to prevent regressions',
+      'Delivered end-to-end screens and screen-level features from high-fidelity <strong>Figma</strong> prototypes using reusable, domain-oriented React components',
+      'Shipped <strong>8+ multi-step financial flows</strong> (modals and wizards) with REST API integration, business-rule validation, async state, and full error/edge-state handling',
+      'Implemented <strong>WCAG 2.1 AA</strong> across core journeys: keyboard navigation, WAI-ARIA, and accessible focus trapping',
+      'Raised unit test coverage to <strong>92%</strong> on critical credit flows (Jest + React Testing Library) and enforced SonarQube quality gates across the monorepo',
+      'Unified ESLint/Prettier across all workspace packages and used <strong>Datadog</strong> to catch runtime errors and state regressions in shared components',
     ],
   },
   {
     period: 'Jan 2026 – Jul 2026',
-    role: 'Software Developer',
+    role: 'Frontend Software Engineer',
     company: 'ilegra',
     type: 'Remote',
-    project: 'Krutch — BI product with AI capabilities for sales teams',
+    project:
+      'Krutch — AI-Powered Business Intelligence Platform for Sales Teams',
     highlights: [
-      'Defined frontend architecture from scratch (<strong>Angular 19</strong>, standalone, PWA, Clean Architecture + DDD/CQRS)',
-      'Built token-based design system with light/dark/high-contrast theming',
-      'Set up design-to-code and AI-assisted workflows: Figma MCP Agent, GitHub Copilot, Claude Code',
-      'English-speaking international team',
+      'Defined and built the greenfield frontend architecture in <strong>Angular 19</strong> (standalone components), PWA standards, Clean Architecture, and DDD/CQRS',
+      'Built a token-based <strong>Design System</strong> with Light, Dark, and WCAG-compliant high-contrast themes',
+      'Achieved a <strong>100% Lighthouse performance score</strong> on the Angular 19 PWA',
+      'Automated design-to-code with the Figma MCP Agent and configured custom GitHub Copilot agents and skill files to enforce architectural consistency',
+      'Worked in a distributed English-speaking team and accelerated prototyping with Copilot Chat and Claude Code',
     ],
   },
   {
     period: 'Jun 2025 – Dec 2025',
-    role: 'Software Developer',
+    role: 'Frontend Software Engineer',
     company: 'ilegra',
     type: 'Remote',
-    project: 'Thomson Reuters — CPV (Cross Partner Visibility) – Catalyst Team',
+    project:
+      'Thomson Reuters — Cross Partner Visibility (CPV), Catalyst Team',
     highlights: [
-      'Architected project from zero using <strong>Saffron design system</strong>',
-      'Achieved <strong>100% unit test coverage</strong>; WCAG accessibility compliance',
-      'Used Copilot Chat and Agents for test generation, refactoring, and feature implementation',
+      'Sole frontend engineer on the squad: owned architecture, project setup from scratch, and full delivery in Angular using the internal <strong>Saffron Design System</strong>',
+      'Reached <strong>100% unit test coverage</strong> on critical modules and full WCAG 2.1 AA compliance, passing SonarQube maintainability metrics and Veracode security gates',
+      'Monitored production performance, RUM, and client-side errors in <strong>Datadog</strong>',
+      'Used GitHub Copilot Chat and Agents for test generation, refactoring, and feature delivery alongside global squads',
     ],
   },
   {
     period: 'Dec 2021 – Jun 2025',
-    role: 'Software Developer',
+    role: 'Frontend Software Engineer',
     company: 'ilegra',
     type: 'Remote',
-    project: 'Thomson Reuters — Legacy Modernization (3.5 years)',
+    project: 'Thomson Reuters — Legacy Frontend Modernization (3.5 years)',
     highlights: [
-      'Modernized legacy frontend systems with <strong>Angular ecosystem</strong>',
-      'Built code generators using <strong>Visitor Pattern</strong> (JSON → code pipeline)',
-      'Developed Convertible/Non-Convertible screens bridging legacy (CenturAngular) to modern architecture',
-      'Pioneered AI adoption by creating Copilot usage guidelines for legacy codebases',
+      'Led a 3.5-year modernization of mission-critical enterprise systems into the modern Angular ecosystem while holding SonarQube and Veracode baselines',
+      'Engineered <strong>Node.js CLI code generators</strong> (Visitor Pattern, JSON-to-code) that automated migration of legacy CenturAngular screens to modern Angular components',
+      'Built Convertible and Non-Convertible bridge views (<strong>strangler pattern</strong>), enabling incremental migration with zero downtime',
+      'Drove team-wide AI adoption by authoring GitHub Copilot usage guidelines for safe refactoring in legacy code',
     ],
   },
   {
     period: 'Nov 2020 – Dec 2021',
-    role: 'Software Developer PL',
+    role: 'Frontend Software Engineer',
     company: 'ilegra',
-    type: 'Hybrid',
-    project: 'Banco Agibank — Portal Corban',
+    type: 'Remote',
+    project: 'Banco Agibank — Portal Corban (Financial Operations)',
     highlights: [
-      'Built financial features with <strong>React</strong>, design systems, and third-party libraries',
-      'Led frontend feature definition; prototyped in Figma based on UX principles',
-      'Scrum/Kanban in cross-functional teams',
+      'Sole frontend engineer supporting multiple backend developers; architected and delivered end-to-end financial portals, operational dashboards, and interactive <strong>data-visualization charts</strong> in React',
+      'Partnered with product and UX to scope features, integrate internal design systems, and build interactive Figma prototypes in Agile (Scrum/Kanban) squads',
     ],
   },
   {
     period: 'Apr 2019 – Nov 2020',
-    role: 'Software Developer Intern',
+    role: 'Frontend Software Engineer',
     company: 'ilegra',
-    type: 'On-site',
-    project: 'Multiple projects — React, Vue.js, Angular',
+    type: 'Remote',
+    project: 'Acerta Promotora & Multi-Client Web Projects',
     highlights: [
-      'Worked across React, Vue.js, and Angular on multiple projects',
-      'Financial project (Acerta Promotora): React + custom design system',
-      'Unit tests (Jest) and integration tests (Cypress)',
+      'Delivered responsive web apps in <strong>React</strong>, including a custom component library and design system for Acerta Promotora',
+      'Established automated testing pipelines combining <strong>Jest</strong> unit tests and <strong>Cypress</strong> end-to-end suites',
     ],
   },
 ];
@@ -167,32 +188,38 @@ export const DIFFERENTIATORS: ReadonlyArray<Differentiator> = [
   {
     context: 'Architecture ownership',
     contribution:
-      'Built production frontends from scratch — Angular 19, standalone, PWA, Clean Architecture + DDD/CQRS — and architected another project from zero on a design system.',
+      'Built production frontends from scratch — an Angular 19 PWA with Clean Architecture + DDD/CQRS and a React financial portal on a token-based design system.',
     impact: 'Greenfield delivery with structure that scales.',
   },
   {
     context: 'Legacy modernization',
     contribution:
-      '3.5 years migrating legacy systems to a modern Angular architecture, including code generators that bridge legacy and modern code.',
-    impact: 'Modernization without delivery freezes.',
+      '3.5 years migrating mission-critical CenturAngular systems, including Node.js CLI generators and strangler-pattern bridges for incremental rollout.',
+    impact: 'Modernization without delivery freezes or downtime.',
   },
   {
     context: 'Quality standards',
     contribution:
-      '100% unit-test coverage, WCAG accessibility compliance, CI/CD and SonarQube enforced as practice.',
+      '100% unit coverage on critical modules, 90%+ on credit flows, WCAG 2.1 AA, SonarQube + Veracode gates, and Datadog observability.',
     impact: 'Predictable, production-ready releases.',
   },
   {
     context: 'Technical leadership',
     contribution:
-      'Acted as tech lead through code reviews and best practices; created AI-usage guidelines adopted across the team.',
+      'OKR Champion, mentor to juniors and interns through structured code reviews, and author of GitHub Copilot guidelines adopted across the team.',
     impact: 'Consistent quality and practices across the team.',
+  },
+  {
+    context: 'AI-assisted delivery',
+    contribution:
+      'Ships with GitHub Copilot agents, Claude Code, Cursor, and Figma MCP, automating design-to-code, test generation, and safe refactoring.',
+    impact: 'Faster delivery without sacrificing quality.',
   },
   {
     context: 'Bilingual collaboration',
     contribution:
-      'Effective in English and Portuguese, used daily with international clients and distributed teams.',
-    impact: 'Fluent communication in remote settings.',
+      'Fluent in English and Portuguese, used daily with international clients and distributed teams.',
+    impact: 'Clear communication in remote settings.',
   },
 ];
 
@@ -200,20 +227,18 @@ export const SKILL_CATEGORIES: ReadonlyArray<SkillCategory> = [
   {
     name: 'Angular',
     skills: [
+      { name: 'Angular 22', level: 95 },
       { name: 'Standalone Components', level: 95 },
+      { name: 'Signals', level: 90 },
       { name: 'RxJS', level: 92 },
-      { name: 'NgRx / Signals', level: 88 },
-      { name: 'Angular Material', level: 90 },
-      { name: 'PrimeNG', level: 85 },
-      { name: 'CDK', level: 87 },
-      { name: 'Angular 19', level: 95 },
+      { name: 'NgRx', level: 88 },
     ],
   },
   {
     name: 'React',
     skills: [
-      { name: 'React 18+', level: 88 },
-      { name: 'Next.js', level: 82 },
+      { name: 'React 19', level: 90 },
+      { name: 'Next.js 16', level: 85 },
       { name: 'Redux Toolkit', level: 85 },
       { name: 'Zustand', level: 83 },
       { name: 'React Query', level: 85 },
@@ -221,50 +246,84 @@ export const SKILL_CATEGORIES: ReadonlyArray<SkillCategory> = [
     ],
   },
   {
-    name: 'Styling',
+    name: 'Frontend & Architecture',
     skills: [
-      { name: 'SCSS/Sass', level: 95 },
+      { name: 'TypeScript', level: 95 },
+      { name: 'Vue 3', level: 80 },
+      { name: 'HTML5 / CSS3', level: 95 },
+      { name: 'Micro-frontends', level: 85 },
+      { name: 'Clean Architecture', level: 88 },
+      { name: 'DDD / CQRS', level: 85 },
+      { name: 'Strangler Pattern', level: 90 },
+      { name: 'Design Tokens', level: 92 },
+      { name: 'Atomic Design', level: 88 },
+    ],
+  },
+  {
+    name: 'Styling & Prototyping',
+    skills: [
+      { name: 'SCSS / Sass', level: 95 },
       { name: 'Tailwind CSS', level: 92 },
-      { name: 'Design Tokens', level: 90 },
       { name: 'Styled Components', level: 85 },
       { name: 'Emotion', level: 82 },
-      { name: 'CSS Custom Props', level: 93 },
       { name: 'BEM', level: 90 },
-      { name: 'Atomic Design', level: 88 },
+      { name: 'Figma', level: 85 },
+    ],
+  },
+  {
+    name: 'Backend & Tooling',
+    skills: [
+      { name: 'Node.js', level: 85 },
+      { name: 'Express', level: 82 },
+      { name: 'NestJS', level: 78 },
+      { name: 'REST APIs', level: 90 },
+      { name: 'BFF Integration', level: 85 },
+      { name: 'CLI Code Generation', level: 88 },
     ],
   },
   {
     name: 'Testing',
     skills: [
       { name: 'Jest', level: 92 },
+      { name: 'React Testing Library', level: 90 },
       { name: 'Cypress', level: 88 },
       { name: 'Playwright', level: 85 },
-      { name: 'Testing Library', level: 90 },
-      { name: 'Jasmine', level: 88 },
       { name: 'Storybook', level: 83 },
     ],
   },
   {
-    name: 'Infra & Quality',
+    name: 'Quality & Security',
     skills: [
-      { name: 'Webpack / Vite', level: 88 },
-      { name: 'Nx', level: 82 },
-      { name: 'Docker', level: 78 },
-      { name: 'GitHub Actions', level: 90 },
-      { name: 'GitLab CI', level: 85 },
-      { name: 'ESLint', level: 93 },
-      { name: 'SonarQube', level: 85 },
+      { name: 'WCAG 2.1 AA', level: 92 },
+      { name: 'WAI-ARIA', level: 90 },
+      { name: 'SonarQube', level: 88 },
+      { name: 'Veracode', level: 85 },
+      { name: 'ESLint / Prettier', level: 93 },
       { name: 'Husky + Commitlint', level: 90 },
     ],
   },
   {
-    name: 'AI Tooling',
+    name: 'Observability & DevOps',
+    skills: [
+      { name: 'Datadog', level: 85 },
+      { name: 'Lighthouse', level: 90 },
+      { name: 'Core Web Vitals', level: 88 },
+      { name: 'Vite', level: 88 },
+      { name: 'Webpack', level: 85 },
+      { name: 'Nx', level: 82 },
+      { name: 'Docker', level: 78 },
+      { name: 'GitHub Actions', level: 90 },
+      { name: 'GitLab CI', level: 85 },
+    ],
+  },
+  {
+    name: 'AI Engineering',
     skills: [
       { name: 'GitHub Copilot', level: 95 },
       { name: 'Claude Code', level: 90 },
       { name: 'Cursor', level: 85 },
-      { name: 'Prompt Engineering', level: 88 },
-      { name: 'AI Pair-Programming', level: 92 },
+      { name: 'Figma MCP', level: 88 },
+      { name: 'Prompt Engineering', level: 90 },
     ],
   },
 ];
@@ -341,7 +400,7 @@ export const CONTACT_LINKS: ReadonlyArray<ContactLink> = [
   },
   {
     command: 'call',
-    label: '+55 51 9 8946-7135',
+    label: '+55 51 98946-7135',
     url: 'tel:+5551989467135',
   },
 ];

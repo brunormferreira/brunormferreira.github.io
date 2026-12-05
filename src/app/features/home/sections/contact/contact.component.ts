@@ -23,12 +23,12 @@ import { CONTACT_LINKS } from '../../../../content/portfolio-content';
               <span class="success">[SUCCESS]</span> Connection established.
             </p>
             <p class="output-line">
-              <span class="info">[INFO]</span> Bruno is open to remote
-              opportunities.
+              <span class="info">[INFO]</span> Porto Alegre, RS — open to remote,
+              available immediately.
             </p>
             <p class="output-line">
               <span class="info">[INFO]</span> Preferred stack: Angular, React,
-              design systems.
+              design systems, AI-assisted delivery.
             </p>
             <p class="output-line">
               <span class="info">[INFO]</span> Available channels:

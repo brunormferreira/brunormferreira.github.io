@@ -124,3 +124,39 @@
     letter-spacing: 0.5px;
   }
 }
+
+.education {
+  margin-top: $spacing-2xl;
+  border: 1px solid $border-color;
+  border-radius: 4px;
+  padding: $spacing-md $spacing-lg;
+  background: $bg-card;
+}
+
+.education-header {
+  color: $text-muted;
+  font-size: $font-size-xs;
+  margin-bottom: $spacing-sm;
+}
+
+.education-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+  font-size: $font-size-sm;
+  line-height: 2;
+  color: $text-white;
+
+  .bullet {
+    color: $text-primary;
+  }
+
+  strong {
+    color: $text-secondary;
+    font-weight: 600;
+  }
+
+  .education-period {
+    color: $text-muted;
+  }
+}

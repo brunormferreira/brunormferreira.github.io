@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ScrollRevealDirective } from '../../../../shared/directives/scroll-reveal.directive';
-import { ABOUT_HIGHLIGHTS } from '../../../../content/portfolio-content';
+import { ABOUT_HIGHLIGHTS, EDUCATION } from '../../../../content/portfolio-content';
 
 @Component({
   selector: 'app-about',
@@ -27,43 +27,43 @@ import { ABOUT_HIGHLIGHTS } from '../../../../content/portfolio-content';
           <div class="terminal-body">
             <p class="about-text">
               <span class="line-num">1</span>
-              Senior Frontend Engineer with
-              <span class="highlight">7+ years</span> delivering
+              Frontend Engineer with
+              <span class="highlight">7+ years</span> building
             </p>
             <p class="about-text">
               <span class="line-num">2</span>
-              enterprise-grade SPAs, PWAs, and design systems using
+              enterprise SPAs, PWAs, and token-based design
             </p>
             <p class="about-text">
               <span class="line-num">3</span>
-              <span class="highlight-angular">Angular</span> and
-              <span class="highlight-react">React</span> in financial
+              systems in <span class="highlight-angular">Angular</span> and
+              <span class="highlight-react">React</span> for financial
             </p>
             <p class="about-text">
               <span class="line-num">4</span>
-              services and enterprise teams.
+              services and enterprise software.
             </p>
             <p class="about-text">
               <span class="line-num">5</span>
             </p>
             <p class="about-text">
               <span class="line-num">6</span>
-              Strongest at legacy modernization, architecture,
+              Owns delivery end to end: greenfield architecture,
             </p>
             <p class="about-text">
               <span class="line-num">7</span>
-              and design systems — from scratch or legacy rescue.
+              legacy modernization, Node.js tooling, AI workflows.
             </p>
             <p class="about-text">
               <span class="line-num">8</span>
             </p>
             <p class="about-text">
               <span class="line-num">9</span>
-              Quality-first (tests, WCAG, CI/CD). Bilingual PT/EN,
+              Quality-first: WCAG 2.1 AA, 90%+ coverage,
             </p>
             <p class="about-text">
               <span class="line-num">10</span>
-              daily in international English-speaking teams.
+              SonarQube/Veracode gates, Datadog observability.
             </p>
           </div>
         </div>
@@ -77,6 +77,18 @@ import { ABOUT_HIGHLIGHTS } from '../../../../content/portfolio-content';
             </div>
           }
         </div>
+
+        <div class="education" appScrollReveal>
+          <p class="education-header">// education</p>
+          @for (item of education; track item.course) {
+            <p class="education-line">
+              <span class="bullet">▸</span>
+              <strong>{{ item.course }}</strong>
+              <span>— {{ item.school }}</span>
+              <span class="education-period">({{ item.period }})</span>
+            </p>
+          }
+        </div>
       </div>
     </section>
   `,
@@ -84,4 +96,5 @@ import { ABOUT_HIGHLIGHTS } from '../../../../content/portfolio-content';
 })
 export class AboutComponent {
   readonly highlights = ABOUT_HIGHLIGHTS;
+  readonly education = EDUCATION;
 }
