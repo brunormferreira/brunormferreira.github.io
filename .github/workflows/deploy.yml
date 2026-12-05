@@ -34,6 +34,11 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Generate posts, sitemap and RSS
+        run: |
+          pnpm run posts:generate
+          pnpm run seo:generate
+
       - name: Build
         shell: bash
         run: |
