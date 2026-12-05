@@ -14,6 +14,10 @@ import { NAV_SECTIONS } from './content/portfolio-content';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterModule, MatrixRainComponent],
   template: `
+    <a class="skip-link" href="#main-content" (click)="skipToContent($event)"
+      >Skip to content</a
+    >
+
     <app-matrix-rain />
 
     <header class="site-header" role="banner">
@@ -79,7 +83,9 @@ import { NAV_SECTIONS } from './content/portfolio-content';
       <div class="nav-backdrop" (click)="closeMobileMenu()"></div>
     }
 
-    <router-outlet />
+    <main id="main-content" tabindex="-1">
+      <router-outlet />
+    </main>
 
     @if (showGoToTop) {
       <button
@@ -138,8 +144,14 @@ export class AppComponent {
     this.mobileMenuOpen = !this.mobileMenuOpen;
   }
 
+  @HostListener('document:keydown.escape')
   closeMobileMenu(): void {
     this.mobileMenuOpen = false;
+  }
+
+  skipToContent(event: Event): void {
+    event.preventDefault();
+    document.getElementById('main-content')?.focus();
   }
 
   onBrandClick(event: Event): void {

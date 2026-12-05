@@ -20,14 +20,12 @@ import { MetaService } from '../../shared/services/meta.service';
     ContactComponent,
   ],
   template: `
-    <main role="main">
-      <app-hero />
-      <app-about />
-      <app-experience />
-      <app-skills />
-      <app-projects />
-      <app-contact />
-    </main>
+    <app-hero />
+    <app-about />
+    <app-experience />
+    <app-skills />
+    <app-projects />
+    <app-contact />
   `,
 })
 export class HomePageComponent {

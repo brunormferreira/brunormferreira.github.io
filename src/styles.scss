@@ -66,6 +66,29 @@ a {
   }
 }
 
+// === Skip link (a11y) ===
+.skip-link {
+  position: fixed;
+  top: $spacing-sm;
+  left: $spacing-sm;
+  z-index: $z-modal;
+  padding: $spacing-sm $spacing-md;
+  background: $bg-card;
+  border: 1px solid $text-primary;
+  color: $text-primary;
+  font-size: $font-size-xs;
+  transform: translateY(-200%);
+  transition: transform $transition-fast;
+
+  &:focus {
+    transform: translateY(0);
+  }
+}
+
+#main-content:focus {
+  outline: none;
+}
+
 // === Section base ===
 section {
   padding: $spacing-4xl $spacing-xl;
