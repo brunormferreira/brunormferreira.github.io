@@ -26,13 +26,12 @@ export interface Differentiator {
 
 export interface Skill {
   name: string;
+  /** 0–100 */
   level: number;
-  bar: string;
 }
 
 export interface SkillCategory {
   name: string;
-  command: string;
   skills: ReadonlyArray<Skill>;
 }
 
@@ -200,78 +199,72 @@ export const DIFFERENTIATORS: ReadonlyArray<Differentiator> = [
 export const SKILL_CATEGORIES: ReadonlyArray<SkillCategory> = [
   {
     name: 'Angular',
-    command: '7 items',
     skills: [
-      { name: 'Standalone Components', level: 95, bar: '██████████' },
-      { name: 'RxJS', level: 92, bar: '█████████░' },
-      { name: 'NgRx / Signals', level: 88, bar: '█████████░' },
-      { name: 'Angular Material', level: 90, bar: '█████████░' },
-      { name: 'PrimeNG', level: 85, bar: '█████████░' },
-      { name: 'CDK', level: 87, bar: '█████████░' },
-      { name: 'Angular 19', level: 95, bar: '██████████' },
+      { name: 'Standalone Components', level: 95 },
+      { name: 'RxJS', level: 92 },
+      { name: 'NgRx / Signals', level: 88 },
+      { name: 'Angular Material', level: 90 },
+      { name: 'PrimeNG', level: 85 },
+      { name: 'CDK', level: 87 },
+      { name: 'Angular 19', level: 95 },
     ],
   },
   {
     name: 'React',
-    command: '6 items',
     skills: [
-      { name: 'React 18+', level: 88, bar: '█████████░' },
-      { name: 'Next.js', level: 82, bar: '████████░░' },
-      { name: 'Redux Toolkit', level: 85, bar: '█████████░' },
-      { name: 'Zustand', level: 83, bar: '████████░░' },
-      { name: 'React Query', level: 85, bar: '█████████░' },
-      { name: 'React Hook Form', level: 87, bar: '█████████░' },
+      { name: 'React 18+', level: 88 },
+      { name: 'Next.js', level: 82 },
+      { name: 'Redux Toolkit', level: 85 },
+      { name: 'Zustand', level: 83 },
+      { name: 'React Query', level: 85 },
+      { name: 'React Hook Form', level: 87 },
     ],
   },
   {
     name: 'Styling',
-    command: '8 items',
     skills: [
-      { name: 'SCSS/Sass', level: 95, bar: '██████████' },
-      { name: 'Tailwind CSS', level: 92, bar: '█████████░' },
-      { name: 'Design Tokens', level: 90, bar: '█████████░' },
-      { name: 'Styled Components', level: 85, bar: '█████████░' },
-      { name: 'Emotion', level: 82, bar: '████████░░' },
-      { name: 'CSS Custom Props', level: 93, bar: '█████████░' },
-      { name: 'BEM', level: 90, bar: '█████████░' },
-      { name: 'Atomic Design', level: 88, bar: '█████████░' },
+      { name: 'SCSS/Sass', level: 95 },
+      { name: 'Tailwind CSS', level: 92 },
+      { name: 'Design Tokens', level: 90 },
+      { name: 'Styled Components', level: 85 },
+      { name: 'Emotion', level: 82 },
+      { name: 'CSS Custom Props', level: 93 },
+      { name: 'BEM', level: 90 },
+      { name: 'Atomic Design', level: 88 },
     ],
   },
   {
     name: 'Testing',
-    command: '6 items',
     skills: [
-      { name: 'Jest', level: 92, bar: '█████████░' },
-      { name: 'Cypress', level: 88, bar: '█████████░' },
-      { name: 'Playwright', level: 85, bar: '█████████░' },
-      { name: 'Testing Library', level: 90, bar: '█████████░' },
-      { name: 'Jasmine', level: 88, bar: '█████████░' },
-      { name: 'Storybook', level: 83, bar: '████████░░' },
+      { name: 'Jest', level: 92 },
+      { name: 'Cypress', level: 88 },
+      { name: 'Playwright', level: 85 },
+      { name: 'Testing Library', level: 90 },
+      { name: 'Jasmine', level: 88 },
+      { name: 'Storybook', level: 83 },
     ],
   },
   {
     name: 'Infra & Quality',
-    command: '8 items',
     skills: [
-      { name: 'Webpack / Vite', level: 88, bar: '█████████░' },
-      { name: 'Nx', level: 82, bar: '████████░░' },
-      { name: 'Docker', level: 78, bar: '████████░░' },
-      { name: 'GitHub Actions', level: 90, bar: '█████████░' },
-      { name: 'GitLab CI', level: 85, bar: '█████████░' },
-      { name: 'ESLint', level: 93, bar: '█████████░' },
-      { name: 'SonarQube', level: 85, bar: '█████████░' },
-      { name: 'Husky + Commitlint', level: 90, bar: '█████████░' },
+      { name: 'Webpack / Vite', level: 88 },
+      { name: 'Nx', level: 82 },
+      { name: 'Docker', level: 78 },
+      { name: 'GitHub Actions', level: 90 },
+      { name: 'GitLab CI', level: 85 },
+      { name: 'ESLint', level: 93 },
+      { name: 'SonarQube', level: 85 },
+      { name: 'Husky + Commitlint', level: 90 },
     ],
   },
   {
     name: 'AI Tooling',
-    command: '5 items',
     skills: [
-      { name: 'GitHub Copilot', level: 95, bar: '██████████' },
-      { name: 'Claude Code', level: 90, bar: '█████████░' },
-      { name: 'Cursor', level: 85, bar: '█████████░' },
-      { name: 'Prompt Engineering', level: 88, bar: '█████████░' },
-      { name: 'AI Pair-Programming', level: 92, bar: '█████████░' },
+      { name: 'GitHub Copilot', level: 95 },
+      { name: 'Claude Code', level: 90 },
+      { name: 'Cursor', level: 85 },
+      { name: 'Prompt Engineering', level: 88 },
+      { name: 'AI Pair-Programming', level: 92 },
     ],
   },
 ];

@@ -22,7 +22,9 @@ import { SKILL_CATEGORIES } from '../../../../content/portfolio-content';
             <div class="category-header">
               <span class="dir-icon">📂</span>
               <span class="dir-name">{{ category.name }}/</span>
-              <span class="dir-cmd text-muted">{{ category.command }}</span>
+              <span class="dir-cmd text-muted"
+                >{{ category.skills.length }} items</span
+              >
             </div>
 
             <div class="skill-list">
@@ -30,7 +32,7 @@ import { SKILL_CATEGORIES } from '../../../../content/portfolio-content';
                 <div class="skill-item">
                   <span class="skill-name">{{ skill.name }}</span>
                   <span class="skill-bar">
-                    <span class="bar-fill">[{{ skill.bar }}]</span>
+                    <span class="bar-fill">[{{ toBar(skill.level) }}]</span>
                     <span class="bar-percent">{{ skill.level }}%</span>
                   </span>
                 </div>
@@ -45,4 +47,9 @@ import { SKILL_CATEGORIES } from '../../../../content/portfolio-content';
 })
 export class SkillsComponent {
   readonly categories = SKILL_CATEGORIES;
+
+  toBar(level: number, width = 10): string {
+    const filled = Math.round((level / 100) * width);
+    return '█'.repeat(filled) + '░'.repeat(width - filled);
+  }
 }
