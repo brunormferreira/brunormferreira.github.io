@@ -22,13 +22,18 @@ src/app/
 ├─ layout/                     # Global visual shell pieces
 │  └─ matrix-rain/
 ├─ shared/                     # Reusable cross-feature building blocks
+│  ├─ components/
+│  │  └─ locale-toggle/        # PT | EN switch used by posts pages
 │  ├─ directives/
 │  └─ services/
-│     └─ locale.service.ts     # Reactive locale signal + localStorage persistence
-├─ features/                   # Route/domain-oriented modules
+│     ├─ locale.service.ts     # Locale signal, UI strings, locale-aware date formatting
+│     └─ meta.service.ts       # Title, description, Open Graph and canonical tags
+├─ features/                   # Route/domain-oriented modules (posts + 404 are lazy-loaded)
 │  ├─ home/
 │  │  ├─ home.page.ts          # Route container for '/'
 │  │  └─ sections/             # Home-only UI sections (hero, about, etc.)
+│  ├─ not-found/
+│  │  └─ not-found.page.ts     # Terminal-style 404 for unknown routes
 │  └─ posts/
 │     ├─ posts.page.ts         # Route container for '/posts'
 │     └─ post-detail/
@@ -66,9 +71,11 @@ public/posts/
 
 ### Multilingual support
 
-The app supports **pt-BR** and **en-US** content. Each locale has its own subfolder. The `LocaleService` persists the user's choice in `localStorage` and defaults to the browser language. A **PT | EN** toggle in the posts page switches the active locale in real time.
+The app supports **pt-BR** and **en-US** content. Each locale has its own subfolder. The `LocaleService` persists the user's choice in `localStorage` and defaults to the browser language. A **PT | EN** toggle in the posts list and post detail pages switches the active locale (UI labels and dates included) in real time.
 
 Posts with the same slug in different locales are treated as translations of each other. If a translation doesn't exist yet for the active locale, the post detail falls back to any available locale.
+
+The post detail page also shows a reading progress bar, previous/next navigation within the active locale, and a copy button on code blocks.
 
 ### Creating a new post
 
@@ -113,8 +120,8 @@ pnpm start
 
 | Step                        | What runs                                                                                                              | Output                                         |
 | --------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
-| `pnpm start` / `pnpm build` | `prebuild` hook runs `posts:generate`                                                                                  | `src/app/content/generated/posts.generated.ts` |
-| Generation                  | Reads `pt-br/` and `en-us/` subfolders, validates frontmatter, filters drafts, sorts newest-first, sets `locale` field | Typed `POSTS` array with `locale` per entry    |
+| `pnpm start` / `pnpm build` | `prestart` / `prebuild` hooks run `posts:generate` and `seo:generate` (CI runs both explicitly)                        | `posts.generated.ts`, `sitemap.xml`, `feed.xml` |
+| Generation                  | Reads `pt-br/` and `en-us/` subfolders (shared reader in `scripts/lib/posts.mjs`), validates frontmatter, filters drafts, sorts newest-first | Typed `POSTS` array with `locale` and `readTimeMinutes` |
 | Validation                  | Checks: title, description, date (YYYY-MM-DD), category, tags (array), non-empty body, unique slugs per locale         | Fails with all errors listed if invalid        |
 
 ### Manual generation (optional)
