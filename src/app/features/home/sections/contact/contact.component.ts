@@ -39,8 +39,8 @@ import { CONTACT_LINKS } from '../../../../content/portfolio-content';
             @for (link of links; track link.label) {
               <a
                 [href]="link.url"
-                target="_blank"
-                rel="noopener noreferrer"
+                [attr.target]="isExternal(link.url) ? '_blank' : null"
+                [attr.rel]="isExternal(link.url) ? 'noopener noreferrer' : null"
                 class="contact-cmd"
               >
                 <span class="cmd-prefix">$</span>
@@ -69,4 +69,8 @@ import { CONTACT_LINKS } from '../../../../content/portfolio-content';
 })
 export class ContactComponent {
   readonly links = CONTACT_LINKS;
+
+  isExternal(url: string): boolean {
+    return /^https?:\/\//.test(url);
+  }
 }
