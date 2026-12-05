@@ -19,42 +19,7 @@
 }
 
 .locale-toggle {
-  display: flex;
-  align-items: center;
-  gap: 2px;
   margin-right: $spacing-sm;
-  border: 1px solid $border-color;
-  border-radius: 2px;
-  padding: 2px 4px;
-}
-
-.locale-btn {
-  border: none;
-  background: transparent;
-  color: $text-muted;
-  font-family: $font-mono;
-  font-size: $font-size-xs;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 2px 6px;
-  cursor: pointer;
-  transition: color $transition-fast;
-
-  &:hover {
-    color: $text-primary;
-  }
-
-  &.active {
-    color: $text-primary;
-    text-shadow: $glow-green;
-  }
-}
-
-.locale-divider {
-  color: $border-color;
-  font-size: $font-size-xs;
-  user-select: none;
 }
 
 .filter-btn {
@@ -88,6 +53,7 @@
 }
 
 .post-card {
+  position: relative;
   border: 1px solid $border-color;
   border-radius: 4px;
   padding: $spacing-md;
@@ -125,6 +91,17 @@
   color: $text-white;
   font-size: $font-size-base;
   margin-bottom: $spacing-sm;
+
+  a {
+    color: inherit;
+  }
+}
+
+// Makes the whole card clickable through the title link.
+.post-title a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
 }
 
 .post-desc {
@@ -153,10 +130,9 @@
   border-bottom: 1px solid transparent;
   transition: all $transition-fast;
 
-  &:hover {
+  .post-card:hover & {
     color: $text-primary;
     border-bottom-color: rgba(0, 255, 65, 0.5);
-    text-shadow: none;
   }
 }
 
