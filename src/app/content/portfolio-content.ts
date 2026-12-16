@@ -105,7 +105,7 @@ export const EDUCATION: ReadonlyArray<Education> = [
 
 export const EXPERIENCES: ReadonlyArray<Experience> = [
   {
-    period: 'Jul 2026 – Present',
+    period: 'Jul 2026 – Dec 2026',
     role: 'Frontend Software Engineer',
     company: 'ilegra',
     type: 'Remote',
@@ -138,8 +138,7 @@ export const EXPERIENCES: ReadonlyArray<Experience> = [
     role: 'Frontend Software Engineer',
     company: 'ilegra',
     type: 'Remote',
-    project:
-      'Thomson Reuters — Cross Partner Visibility (CPV), Catalyst Team',
+    project: 'Thomson Reuters — Cross Partner Visibility (CPV), Catalyst Team',
     highlights: [
       'Sole frontend engineer on the squad: owned architecture, project setup from scratch, and full delivery in Angular using the internal <strong>Saffron Design System</strong>',
       'Reached <strong>100% unit test coverage</strong> on critical modules and full WCAG 2.1 AA compliance, passing SonarQube maintainability metrics and Veracode security gates',
